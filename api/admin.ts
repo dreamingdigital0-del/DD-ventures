@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import bcrypt from 'bcryptjs'
-import { getSql, dbConfigured, type Sql } from './_lib/db'
-import { json, readSession, sameOrigin } from './_lib/auth'
+import { getSql, dbConfigured, type Sql } from './_lib/db.js'
+import { json, readSession, sameOrigin } from './_lib/auth.js'
 
 /**
  * POST /api/admin  { op, ...args }  — the whole admin surface. Every call requires a valid

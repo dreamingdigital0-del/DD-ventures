@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
-import { dbConfigured, getSql } from './_lib/db'
-import { ipHash, sameOrigin } from './_lib/auth'
+import { dbConfigured, getSql } from './_lib/db.js'
+import { ipHash, sameOrigin } from './_lib/auth.js'
 
 /**
  * POST /api/contact — public contact form. Saves to Neon, then emails the studio (Resend) if configured.

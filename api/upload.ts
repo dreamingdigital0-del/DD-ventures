@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { handleUpload, type HandleUploadBody } from '@vercel/blob/client'
-import { readSession } from './_lib/auth'
+import { readSession } from './_lib/auth.js'
 
 /** Issues short-lived upload tokens for Vercel Blob. Only signed-in admins can get one. */
 export default async function handler(req: VercelRequest, res: VercelResponse) {

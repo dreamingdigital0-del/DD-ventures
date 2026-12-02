@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
-import { dbConfigured, getSql } from './_lib/db'
+import { dbConfigured, getSql } from './_lib/db.js'
 
 /** /sitemap.xml (rewritten to this function): static pages + every published project. */
 export default async function handler(_req: VercelRequest, res: VercelResponse) {

@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import bcrypt from 'bcryptjs'
-import { dbConfigured, getSql } from './_lib/db'
-import { clearSession, ipHash, json, readSession, sameOrigin, sessionConfigured, setSession } from './_lib/auth'
+import { dbConfigured, getSql } from './_lib/db.js'
+import { clearSession, ipHash, json, readSession, sameOrigin, sessionConfigured, setSession } from './_lib/auth.js'
 
 // A real bcrypt hash of a random string, used so unknown emails take as long as known ones.
 const DUMMY = '$2b$12$Y.yx57ExqQq6LXbKJaFDNOziXWqEBeuqdo33bW33THTGkuuiRi5uO'
