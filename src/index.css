@@ -1,0 +1,153 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-obsidian: #090b0a;
+  --color-graphite: #171917;
+  --color-onyx: #1f221f;
+  --color-ivory: #f6f7f4;
+  --color-gold: #b9a16b;
+  --color-gold-soft: #d6c59a;
+  --color-muted: #92948f;
+  --color-line: rgb(246 247 244 / 0.1);
+  --color-line-strong: rgb(246 247 244 / 0.18);
+  --color-danger: #d27a6a;
+  --color-success: #8fb08a;
+
+  --font-serif: 'Instrument Serif', 'Times New Roman', serif;
+  --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --ease-luxe: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+html {
+  background: var(--color-obsidian);
+  color: var(--color-ivory);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+body {
+  margin: 0;
+  background: var(--color-obsidian);
+  min-height: 100dvh;
+}
+::selection {
+  background: var(--color-gold);
+  color: var(--color-obsidian);
+}
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+img {
+  max-width: 100%;
+}
+.skip-link {
+  position: fixed;
+  left: 16px;
+  top: 16px;
+  transform: translateY(-200%);
+  z-index: 200;
+  background: var(--color-ivory);
+  color: var(--color-obsidian);
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: transform 0.2s var(--ease-luxe);
+}
+.skip-link:focus {
+  transform: none;
+}
+
+/* ───────── Hero atmosphere ───────── */
+.hero-atmosphere {
+  background:
+    radial-gradient(60% 55% at 78% 18%, rgb(185 161 107 / 0.16), transparent 70%),
+    radial-gradient(45% 50% at 12% 88%, rgb(185 161 107 / 0.07), transparent 70%),
+    linear-gradient(180deg, #0d100e 0%, var(--color-obsidian) 100%);
+}
+.hero-grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.9; }
+  50% { transform: translate3d(-3%, 4%, 0) scale(1.08); opacity: 1; }
+}
+.hero-light {
+  animation: drift 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* ───────── Cinematic intro ───────── */
+.intro-root {
+  background: var(--color-obsidian);
+  transition: opacity 0.8s var(--ease-luxe), visibility 0s linear 0.8s;
+}
+.intro-root[data-leaving='true'] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.intro-glow {
+  background:
+    radial-gradient(40% 36% at 50% 46%, rgb(185 161 107 / 0.14), transparent 70%),
+    radial-gradient(90% 80% at 50% 50%, transparent 55%, rgb(0 0 0 / 0.6) 100%);
+  opacity: 0;
+  animation: intro-fade 1.6s ease-out 0s forwards;
+}
+.intro-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: intro-draw 1.5s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+.intro-draw.d2 {
+  animation-delay: 0.35s;
+}
+.intro-word {
+  opacity: 0;
+  animation: intro-word 1s var(--ease-luxe) 2s forwards;
+}
+.intro-ventures {
+  opacity: 0;
+  animation: intro-word 0.9s var(--ease-luxe) 2.5s forwards;
+}
+.intro-cta {
+  opacity: 0;
+  transform: translateY(6px);
+  animation: intro-cta 0.8s var(--ease-luxe) 3s forwards;
+}
+.intro-skip {
+  opacity: 0;
+  animation: intro-fade 0.8s ease-out 0.8s forwards;
+}
+@keyframes intro-fade {
+  to { opacity: 1; }
+}
+@keyframes intro-draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes intro-word {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes intro-cta {
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-light { animation: none; }
+  .intro-root { transition: none; }
+  .intro-glow, .intro-word, .intro-ventures, .intro-cta, .intro-skip { animation: none; opacity: 1; transform: none; }
+  .intro-draw { animation: none; stroke-dashoffset: 0; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
