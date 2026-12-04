@@ -9,6 +9,8 @@ import { ErrorBoundary } from '@/components/ErrorBoundary'
 const Home = lazy(() => import('@/pages/Home'))
 const Work = lazy(() => import('@/pages/Work'))
 const CaseStudy = lazy(() => import('@/pages/CaseStudy'))
+const Journal = lazy(() => import('@/pages/Journal'))
+const JournalPost = lazy(() => import('@/pages/JournalPost'))
 const Services = lazy(() => import('@/pages/Services'))
 const About = lazy(() => import('@/pages/About'))
 const Contact = lazy(() => import('@/pages/Contact'))
@@ -74,6 +76,8 @@ export default function App() {
             <Route path="work" element={<Work />} />
             <Route path="work/:slug" element={<CaseStudy />} />
             <Route path="services" element={<Services />} />
+            <Route path="journal" element={<Journal />} />
+            <Route path="journal/:slug" element={<JournalPost />} />
             <Route path="about" element={<About />} />
             <Route path="contact" element={<Contact />} />
             <Route path="privacy" element={<Legal />} />

@@ -145,3 +145,71 @@ export const emptyProject = (): Project => ({
   published: false,
   sort: 100,
 })
+
+/* ───────── Journal ───────── */
+export type Post = {
+  id: string
+  slug: string
+  title: string
+  excerpt: string
+  content: string
+  cover?: string
+  tags: string[]
+  status: 'draft' | 'published'
+  publishedAt?: string
+  seoTitle?: string
+  seoDescription?: string
+  ogImage?: string
+  updatedAt?: string
+  demo?: boolean
+}
+
+export type PostRow = {
+  id: string
+  slug: string
+  title: string
+  excerpt: string
+  content?: string
+  cover_url: string | null
+  tags: string[] | null
+  status: 'draft' | 'published'
+  published_at: string | null
+  seo_title: string | null
+  seo_description: string | null
+  og_image_url: string | null
+  updated_at: string | null
+}
+
+export const rowToPost = (r: PostRow): Post => ({
+  id: r.id,
+  slug: r.slug,
+  title: r.title,
+  excerpt: r.excerpt ?? '',
+  content: r.content ?? '',
+  cover: r.cover_url ?? undefined,
+  tags: r.tags ?? [],
+  status: r.status,
+  publishedAt: r.published_at ?? undefined,
+  seoTitle: r.seo_title ?? undefined,
+  seoDescription: r.seo_description ?? undefined,
+  ogImage: r.og_image_url ?? undefined,
+  updatedAt: r.updated_at ?? undefined,
+})
+
+export const postToRow = (p: Post) => ({
+  slug: p.slug,
+  title: p.title,
+  excerpt: p.excerpt,
+  content: p.content,
+  cover_url: p.cover || null,
+  tags: p.tags,
+  status: p.status,
+  published_at: p.publishedAt || null,
+  seo_title: p.seoTitle || null,
+  seo_description: p.seoDescription || null,
+  og_image_url: p.ogImage || null,
+})
+
+export const emptyPost = (): Post => ({ id: '', slug: '', title: '', excerpt: '', content: '', tags: [], status: 'draft' })
+
+export const readingMinutes = (text: string) => Math.max(1, Math.round(text.trim().split(/\s+/).filter(Boolean).length / 220))

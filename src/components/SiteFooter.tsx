@@ -18,6 +18,7 @@ export function SiteFooter() {
             <p className="mb-1 text-xs text-ivory">Studio</p>
             <Link className={a} to="/work">Work</Link>
             <Link className={a} to="/services">Services</Link>
+            <Link className={a} to="/journal">Journal</Link>
             <Link className={a} to="/about">About</Link>
             <Link className={a} to="/contact">Start a project</Link>
           </nav>

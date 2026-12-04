@@ -1,4 +1,4 @@
-import { projectToRow, rowToProject, type Category, type Project, type ProjectRow } from '@/lib/types'
+import { postToRow, projectToRow, rowToPost, rowToProject, type Category, type Post, type PostRow, type Project, type ProjectRow } from '@/lib/types'
 
 /** All admin calls go to one server endpoint that checks the session cookie on every request. */
 async function rpc<T = any>(op: string, args: Record<string, unknown> = {}): Promise<T> {
@@ -25,6 +25,14 @@ export const getProject = async (id: string): Promise<Project | null> => {
 export const saveProject = async (p: Project): Promise<Project> => rowToProject(await rpc<ProjectRow>('projects.save', { id: p.id || undefined, row: projectToRow(p) }))
 export const patchProject = (id: string, patch: Partial<{ published: boolean; featured: boolean }>) => rpc('projects.patch', { id, ...patch }).then(() => {})
 export const deleteProject = (id: string) => rpc('projects.delete', { id }).then(() => {})
+
+export const listPosts = async (): Promise<Post[]> => (await rpc<PostRow[]>('posts.list')).map(rowToPost)
+export const getPost = async (id: string): Promise<Post | null> => {
+  const r = await rpc<PostRow | null>('posts.get', { id })
+  return r ? rowToPost(r) : null
+}
+export const savePost = async (p: Post): Promise<Post> => rowToPost(await rpc<PostRow>('posts.save', { id: p.id || undefined, row: postToRow(p) }))
+export const deletePost = (id: string) => rpc('posts.delete', { id }).then(() => {})
 
 export const listCategories = async (): Promise<Category[]> =>
   (await rpc<{ id: string; label: string; sort_order: number }[]>('categories.list')).map((x) => ({ id: x.id, label: x.label, sort: x.sort_order }))

@@ -67,6 +67,29 @@ function cleanProject(r: any) {
   }
 }
 
+function cleanPost(r: any) {
+  const slug = str(r.slug, 80, true)!
+  if (!SLUG.test(slug)) throw new Bad('The URL slug may only use lowercase letters, numbers and hyphens.')
+  const status = r.status === 'published' ? 'published' : 'draft'
+  let publishedAt: string | null = null
+  if (status === 'published') {
+    const d = r.published_at ? new Date(r.published_at) : new Date()
+    if (Number.isNaN(d.getTime())) throw new Bad('Invalid publish date.')
+    publishedAt = d.toISOString()
+  }
+  return {
+    slug, status, published_at: publishedAt,
+    title: str(r.title, 160, true)!,
+    excerpt: str(r.excerpt, 300) ?? '',
+    content: typeof r.content === 'string' ? r.content.slice(0, 120000) : '',
+    cover_url: url(r.cover_url),
+    tags: list(r.tags, 8, 40),
+    seo_title: str(r.seo_title, 70),
+    seo_description: str(r.seo_description, 180),
+    og_image_url: url(r.og_image_url),
+  }
+}
+
 const dbMessage = (e: any) =>
   e?.code === '23505' ? 'That slug is already used by another project.' :
   e?.code === '23503' ? 'That is still in use, so it cannot be removed.' :
@@ -117,6 +140,29 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       }
       case 'projects.delete':
         await sql`delete from projects where id = ${String(b.id)}`
+        return json(res, 200, { ok: true })
+
+      /* ── journal posts ── */
+      case 'posts.list':
+        return json(res, 200, await sql`select id, slug, title, excerpt, cover_url, tags, status, published_at, updated_at from posts order by coalesce(published_at, updated_at) desc`)
+      case 'posts.get': {
+        const rows = await sql`select * from posts where id = ${String(b.id)}`
+        return json(res, 200, rows[0] ?? null)
+      }
+      case 'posts.save': {
+        const p = cleanPost(b.row ?? {})
+        if (b.id) {
+          const rows = await sql`update posts set slug=${p.slug}, title=${p.title}, excerpt=${p.excerpt}, content=${p.content}, cover_url=${p.cover_url}, tags=${p.tags}, status=${p.status}, published_at=${p.published_at},
+            seo_title=${p.seo_title}, seo_description=${p.seo_description}, og_image_url=${p.og_image_url} where id = ${String(b.id)} returning *`
+          if (!rows[0]) return json(res, 404, { error: 'Post not found.' })
+          return json(res, 200, rows[0])
+        }
+        const rows = await sql`insert into posts (slug,title,excerpt,content,cover_url,tags,status,published_at,seo_title,seo_description,og_image_url)
+          values (${p.slug},${p.title},${p.excerpt},${p.content},${p.cover_url},${p.tags},${p.status},${p.published_at},${p.seo_title},${p.seo_description},${p.og_image_url}) returning *`
+        return json(res, 200, rows[0])
+      }
+      case 'posts.delete':
+        await sql`delete from posts where id = ${String(b.id)}`
         return json(res, 200, { ok: true })
 
       /* ── categories ── */

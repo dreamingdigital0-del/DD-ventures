@@ -10,6 +10,7 @@ import { Emblem } from '@/brand/Logo'
 import { HERO, PRINCIPLES, SERVICES } from '@/content/site'
 import { useProjects, useCategoryLabel } from '@/lib/projects'
 import { useIntro } from '@/lib/intro'
+import { usePosts, fmtLong } from '@/lib/journal'
 import { SITE } from '@/lib/seo'
 
 const ease = [0.23, 1, 0.32, 1] as const
@@ -21,8 +22,10 @@ export default function Home() {
   const label = useCategoryLabel()
   const [activeService, setActiveService] = useState(0)
 
-  const featured = projects.filter((p) => p.featured)
-  const latest = projects.filter((p) => !p.featured).slice(0, 6)
+  const marked = projects.filter((p) => p.featured)
+  const featured = marked.length ? marked : projects.slice(0, 3) // nothing featured yet: show the first three
+  const latest = projects.filter((p) => !featured.includes(p)).slice(0, 6)
+  const { posts } = usePosts()
   const [lead, ...rest] = featured
   const [first, ...second] = HERO.headline.split('. ')
   const go = active ? 'hidden' : 'show'
@@ -197,6 +200,25 @@ export default function Home() {
                   <span className="font-serif text-2xl">{p.title}</span>
                   <span className="shrink-0 text-xs text-gold">{label(p.category)}</span>
                 </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* From the journal */}
+      {posts.length > 0 && (
+        <section className="border-t border-line py-24 lg:py-32" aria-labelledby="journal-h">
+          <Reveal className="mx-auto flex max-w-[1440px] items-end justify-between px-5 sm:px-8 lg:px-12">
+            <h2 id="journal-h" className="font-serif text-5xl leading-none sm:text-6xl">From the Journal</h2>
+            <Link to="/journal" className="flex items-center gap-2 text-sm text-muted transition-colors duration-200 hover:text-ivory">All articles <ArrowUpRight size={16} /></Link>
+          </Reveal>
+          <div className="mx-auto mt-12 grid max-w-[1440px] gap-10 px-5 sm:px-8 md:grid-cols-3 lg:px-12">
+            {posts.slice(0, 3).map((p) => (
+              <Link key={p.id} to={`/journal/${p.slug}`} className="group block border-t border-line pt-6">
+                <p className="text-xs text-gold">{p.tags[0] ?? 'Journal'} · {fmtLong(p.publishedAt)}</p>
+                <h3 className="mt-3 font-serif text-3xl leading-tight transition-colors duration-200 group-hover:text-gold-soft">{p.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted">{p.excerpt}</p>
               </Link>
             ))}
           </div>

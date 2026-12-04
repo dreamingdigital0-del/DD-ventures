@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { Link, NavLink, Navigate, Outlet, Route, Routes, useNavigate } from 'react-router-dom'
-import { ExternalLink, FolderKanban, Inbox, LayoutDashboard, LogOut, Menu, Plus, Settings as Cog, Tags, X } from 'lucide-react'
+import { ExternalLink, FolderKanban, Image as ImageIcon, Inbox, NotebookPen, LayoutDashboard, LogOut, Menu, Plus, Settings as Cog, Tags, X } from 'lucide-react'
 import { useSeo } from '@/lib/seo'
 import { Emblem } from '@/brand/Logo'
 import { AuthProvider, useAuth } from './auth'
@@ -12,6 +12,9 @@ import Categories from './pages/Categories'
 import Inquiries from './pages/Inquiries'
 import SettingsPage from './pages/Settings'
 import Preview from './pages/Preview'
+import Journal from './pages/Journal'
+import PostEditor from './pages/PostEditor'
+import Screenshots from './pages/Screenshots'
 
 function NotConnected() {
   useSeo({ title: 'Studio', noindex: true })
@@ -79,6 +82,8 @@ function Guard() {
 const links = [
   { to: '/studio', label: 'Overview', icon: LayoutDashboard, end: true },
   { to: '/studio/projects', label: 'Projects', icon: FolderKanban, end: false },
+  { to: '/studio/journal', label: 'Journal', icon: NotebookPen, end: false },
+  { to: '/studio/screenshots', label: 'Screenshots', icon: ImageIcon, end: false },
   { to: '/studio/categories', label: 'Categories', icon: Tags, end: false },
   { to: '/studio/inquiries', label: 'Inquiries', icon: Inbox, end: false },
   { to: '/studio/settings', label: 'Settings', icon: Cog, end: false },
@@ -141,6 +146,10 @@ export default function AdminApp() {
             <Route path="projects" element={<Projects />} />
             <Route path="projects/new" element={<ProjectEditor />} />
             <Route path="projects/:id" element={<ProjectEditor />} />
+            <Route path="journal" element={<Journal />} />
+            <Route path="journal/new" element={<PostEditor />} />
+            <Route path="journal/:id" element={<PostEditor />} />
+            <Route path="screenshots" element={<Screenshots />} />
             <Route path="categories" element={<Categories />} />
             <Route path="inquiries" element={<Inquiries />} />
             <Route path="settings" element={<SettingsPage />} />

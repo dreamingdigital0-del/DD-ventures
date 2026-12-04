@@ -9,6 +9,14 @@
       "destination": "/api/sitemap"
     },
     {
+      "source": "/journal/:slug",
+      "destination": "/api/page?type=journal&slug=:slug"
+    },
+    {
+      "source": "/work/:slug",
+      "destination": "/api/page?type=work&slug=:slug"
+    },
+    {
       "source": "/((?!api/|assets/|brand/).*)",
       "destination": "/index.html"
     }

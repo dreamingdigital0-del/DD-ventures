@@ -6,6 +6,7 @@
 export const NAV = [
   { to: '/work', label: 'Work' },
   { to: '/services', label: 'Services' },
+  { to: '/journal', label: 'Journal' },
   { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },
 ] as const

@@ -33,7 +33,7 @@ export function SiteNav({ overlay = false }: { overlay?: boolean }) {
         </Link>
 
         <nav aria-label="Primary" className="hidden items-center gap-10 md:flex">
-          {NAV.slice(0, 3).map((n) => (
+          {NAV.slice(0, 4).map((n) => (
             <NavLink key={n.to} to={n.to} className={link}>
               {({ isActive }) => (
                 <>
